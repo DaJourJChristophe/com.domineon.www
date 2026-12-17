@@ -23,6 +23,7 @@ jobs:
       - name: Prepare publish directory
         run: |
           mkdir -p _site
+          cp public _site/public
           cp 404.html _site/404.html
 
       - name: Upload artifact

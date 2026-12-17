@@ -22,6 +22,24 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://domineon.io" />
 
+    <!-- 1. Modern browsers (Chrome, Firefox, Edge, Safari tabs) -->
+    <link rel="icon" type="image/png" href="/public/favicon-96x96.png?v=20261216" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/public/favicon.svg?v=20261216" />
+
+    <link rel="shortcut icon" href="/public/favicon.ico?v=20261216" />
+
+    <!-- 2. Legacy & search engine fallback (96x96) -->
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png">
+
+    <!-- 3. iOS Safari Home Screen & Bookmarks (180x180) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/apple-touch-icon.png?v=20261216" />
+
+    <!-- 4. iOS Safari Home Screen & Bookmarks (180x180) -->
+    <meta name="apple-mobile-web-app-title" content="Domineon" />
+
+    <!-- 5. iOS Safari Home Screen & Bookmarks (180x180) -->
+    <link rel="manifest" href="/public/site.webmanifest?v=20261216" />
+
     <title>Not Found | Domineon</title>
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap">
@@ -29,7 +47,7 @@
     <style>
 @charset "UTF-8";
 
-/* * { outline: 1px solid red } */
+/* * { outline: 1px solid red }   */
 
 *,
 *::before,
@@ -190,18 +208,11 @@ h2 {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h3 {
-  position: absolute;
-  margin: 0;
-  bottom: 3.5rem;
-  left: 4rem;
+/* h3 {
   color: #aaa;
   font-size: 200%;
   font-weight: bold;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+} */
 
 p {
   max-width: 50rem;
@@ -211,6 +222,38 @@ p {
   line-height: 1.55;
   text-align: center;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.domineon-wordmark {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  bottom: 3.5rem;
+  left: 4rem;
+}
+
+.domineon-mark {
+  width: 3.28em;
+  height: 3.28em;
+  flex-shrink: 0;
+  /* Pulls "omineon" tucked cleanly next to the right ring edge */
+  margin-right: -0.5em;
+  /* Optical vertical nudge so D baseline sits flush with lowercase x-height */
+  transform: translateY(0.015em);
+}
+
+.domineon-text {
+  display: inline-block;
+  padding-top: .7rem;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  color: #a3a3a3; /* Change to #111111 for high-contrast header usage */
+  font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(2rem, 1.4vw + 1.4rem, 2.8rem);
+  font-weight: bold;
+  text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -288,7 +331,46 @@ p {
   </head>
   <body>
     <div class="error-container">
-      <h3>Domineon</h3>
+      <div class="domineon-wordmark" role="img" aria-label="Domineon">
+        <svg class="domineon-mark"
+             xmlns="http://w3.org"
+             viewBox="0 0 64 64"
+             fill="none"
+             shape-rendering="geometricPrecision"
+             aria-hidden="true">
+
+          <!-- 1. Back half of symmetrical tilted accretion ring -->
+          <g transform="rotate(-22 32 32)">
+            <path d="M 4 32 A 28 9 0 0 1 60 32"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round" />
+          </g>
+
+          <!-- 2. Geometric Monogram "D" -->
+          <path fill="currentColor"
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M 20 14 H 32 C 42 14, 48 21, 48 32 C 48 43, 42 50, 32 50 H 20 Z
+                   M 26 20 V 44 H 31.5 C 38.5 44, 42 39.5, 42 32 C 42 24.5, 38.5 20, 31.5 20 Z" />
+
+          <!-- 3. Symmetrical front half of accretion ring + canvas halo cutout -->
+          <g transform="rotate(-22 32 32)">
+            <path d="M 4 32 A 28 9 0 0 0 60 32"
+                  stroke="var(--bg-canvas, #fbfbfb)"
+                  stroke-width="5.6"
+                  stroke-linecap="round" />
+            <path d="M 4 32 A 28 9 0 0 0 60 32"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round" />
+          </g>
+
+          <!-- 4. Crimson singularity accent node -->
+          <circle cx="58" cy="21.5" r="2.2" fill="rgb(215, 35, 35)" />
+        </svg>
+        <span class="domineon-text">omineon</span>
+      </div>
       <div class="error-eyebrow">HTTP 404 // ROUTE UNRESOLVED</div>
       <div class="text-container">
         <h2>Page Not Found</h2>

@@ -29,6 +29,8 @@
     <style>
 @charset "UTF-8";
 
+/* * { outline: 1px solid red } */
+
 *,
 *::before,
 *::after {
@@ -188,6 +190,19 @@ h2 {
   -moz-osx-font-smoothing: grayscale;
 }
 
+h3 {
+  position: absolute;
+  margin: 0;
+  bottom: 3.5rem;
+  left: 4rem;
+  color: #aaa;
+  font-size: 200%;
+  font-weight: bold;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 p {
   max-width: 50rem;
   margin: 0 0 3rem;
@@ -273,6 +288,7 @@ p {
   </head>
   <body>
     <div class="error-container">
+      <h3>Domineon</h3>
       <div class="error-eyebrow">HTTP 404 // ROUTE UNRESOLVED</div>
       <div class="text-container">
         <h2>Page Not Found</h2>

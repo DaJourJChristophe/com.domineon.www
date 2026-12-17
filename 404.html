@@ -1,62 +1,310 @@
 <!doctype html>
-<html dir="ltr" lang="en-US">
+<html dir="ltr"
+      lang="en-US"
+      itemscope=""
+      itemtype="http://schema.org/WebPage">
   <head>
     <meta charset="utf-8">
-    <title></title>
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1,user-scalable=no,shrink-to-fit=no,viewport-fit=cover">
+    <meta http-equiv="x-ua-compatible" content="ie=edge,chrome=1">
+    <meta name="description" content="The requested URL was not found on the server.">
+    <meta name="keywords" content="">
+    <meta name="author" content="DaJour J Christophe">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <title>Not Found | Domineon</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap">
+
     <style>
 @charset "UTF-8";
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
 }
 
-*:before,
-*:after {
-  box-sizing: border-box;
+/* Re-enable selection inside actual form fields */
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
 }
 
 html {
   font-family: sans-serif;
   font-size: 10px;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: rgb(251, 251, 251);
 }
 
 body {
   margin: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   line-height: 1.5;
   color: #111;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  background-color: #fff;
+  font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.4rem;
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  font-optical-sizing: auto;
+  font-weight: normal;
+  font-style: normal;
+  background-color: rgb(251, 251, 251);
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+  background-size: 80px 64px;
 }
 
-body .error-container {
+body::before {
+  content: "";
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.error-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(0.95rem, 0.9vw, 1.15rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: clamp(2.8rem, 4.5vh, 4.4rem);
+  margin-right: clamp(-15rem, -10vw, -4rem);
+  white-space: nowrap;
+}
+
+.error-eyebrow::before {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  background-color: rgb(215, 35, 35);
+  border-radius: 50%;
+}
+
+.error-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
+  padding: 0 clamp(14rem, 22.5vw, 34rem) clamp(10rem, 15vh, 18rem) 4rem;
+  overflow: hidden;
+}
+
+.text-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 3.2rem 0;
+  background-color: rgb(251, 251, 251);
+  border-radius: 10rem;
 }
 
 h1 {
-  margin: 0 0 1rem;
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  bottom: 3rem;
+  right: 3rem;
+  pointer-events: none;
+
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  font-size: clamp(14rem, 26vw, 32rem);
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+
+  background-color: #111;
+  background-image: url('/public/img/text-bg.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  -webkit-filter: drop-shadow(-0.45rem 0.425rem 1px rgba(0, 0, 0, 0.05));
+  filter: drop-shadow(-0.45rem 0.425rem 1px rgba(0, 0, 0, 0.05));
+  will-change: transform;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  line-height: 1.15;
   color: inherit;
-  font-size: 200%;
+  font-size: clamp(2.4rem, 2.3vw, 3.2rem);
+  font-weight: 300;
+  text-align: center;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 p {
-  max-width: 450px;
+  max-width: 50rem;
   margin: 0 0 3rem;
-  color: inherit;
-  font-size: 100%;
+  color: #1d1d1d;
+  font-size: clamp(1.35rem, 1.1vw, 1.55rem);
+  line-height: 1.55;
   text-align: center;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tablet refinement before switching to mobile layout */
+@media (max-width: 1024px) {
+  .error-eyebrow {
+    margin-right: 0;
+  }
+
+  .error-container {
+    padding: 0 clamp(6rem, 12vw, 16rem) 18rem 4rem;
+  }
+
+  h1 {
+    font-size: clamp(14rem, 28vw, 24rem);
+  }
+}
+
+/* Mobile Layout: Center everything, swap h2 for clipped 404, keep paragraph below */
+@media (max-width: 768px) {
+  body::before {
+    top: 16px;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .error-container {
+    justify-content: center;
+    align-items: center;
+    padding: 3.2rem;
+  }
+
+  .error-eyebrow {
+    order: 1;
+    margin-right: 0;
+    margin-bottom: 2.2rem;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* Unwrap text-container on mobile so h1 can sit directly above p */
+  .text-container {
+    display: contents;
+  }
+
+  h2 {
+    display: none;
+  }
+
+  h1 {
+    order: 2;
+    position: static;
+    bottom: auto;
+    right: auto;
+    margin: 0 0 2.4rem;
+    text-align: center;
+    font-size: clamp(11rem, 34vw, 18rem);
+    line-height: 0.85;
+  }
+
+  p {
+    order: 3;
+    max-width: 34rem;
+    margin: 0;
+    padding: 0 0.8rem;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    background-color: rgba(251, 251, 251, 0.85);
+    border-radius: 1.2rem;
+  }
 }
     </style>
   </head>
   <body>
     <div class="error-container">
-      <h1>404 - Not Found</h1>
-      <p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+      <div class="error-eyebrow">HTTP 404 // ROUTE UNRESOLVED</div>
+      <div class="text-container">
+        <h2>Page Not Found</h2>
+        <p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+      </div>
+      <h1 aria-label="404">404</h1>
     </div>
+
+    <script>
+(function () {
+  var blockedEvents = ['selectstart', 'dragstart', 'copy', 'cut', 'contextmenu'];
+
+  for (var i = 0; i < blockedEvents.length; i++) {
+    document.addEventListener(blockedEvents[i], function (e) {
+      if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]')) {
+        return;
+      }
+      e.preventDefault();
+    }, { capture: true, passive: false });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]')) {
+      return;
+    }
+
+    var isModifier = e.ctrlKey || e.metaKey;
+    var key = (e.key || '').toLowerCase();
+
+    if (isModifier && (key === 'c' || key === 'x' || key === 'a' || key === 's' || key === 'u')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  var nonDraggables = document.querySelectorAll('img, a');
+  for (var j = 0; j < nonDraggables.length; j++) {
+    nonDraggables[j].setAttribute('draggable', 'false');
+  }
+})();
+    </script>
   </body>
 </html>
